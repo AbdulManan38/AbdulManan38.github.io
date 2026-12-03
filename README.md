@@ -15,4 +15,4 @@ For the root Pages address of the AbdulManan38 account, use a public repository 
 - Edit project links and biography in `index.html`.
 - Edit design and responsive layout in `style.css`.
 - Edit demo variants and the shipping threshold in `app.js`. Prices are stored in USD cents.
-- To enable email drafts, add `data-email="your-public-business-email@example.com"` to `#contact-form`. Visitors can then open the draft in their email app or copy it. The site has no server-side email delivery.
+- To change the contact address, update `data-email` on `#contact-form` and the direct email link in `index.html`. The form opens the visitor’s email app and also offers a copyable draft.
