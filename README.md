@@ -1,18 +1,11 @@
-# Abdul Manan · Shopify Theme Developer
+# Abdul Manan | Shopify Theme Developer
 
-A static portfolio built in HTML, CSS, and vanilla JavaScript. It includes project filters, a product variant demo, a persistent demo cart, a free-shipping progress bar, and a contact draft form.
+Live portfolio at https://abdulmanan38.github.io/.
 
-## Preview
+The main branch serves the compiled site from the repository root. The homepage and four articles include static HTML. The portfolio features Doonails, Velaan, Alara Jewelry, Chagit, Based Trading Cards, and Sven’s Island.
 
-Open `index.html` in a browser or run `python3 -m http.server 8000` from this folder and open `http://localhost:8000`. Serving over HTTP on localhost enables browser features such as secure clipboard access.
+## Update the site
 
-## GitHub Pages
+Extract portfolio-source.zip into a separate folder. Run npm ci, then npm run build. Publish the contents of dist to the root of this branch. The source includes the project photos, font licenses, components, build scripts and browser tests.
 
-For the root Pages address of the AbdulManan38 account, use a public repository named `AbdulManan38.github.io`. Commit all files to `main`. In the repository, open **Settings → Pages**, choose **Deploy from a branch**, select **main → /(root)**, and save. Once the deployment succeeds, use the URL displayed on the Pages settings screen.
-
-## Update the portfolio
-
-- Edit project links and biography in `index.html`.
-- Edit design and responsive layout in `style.css`.
-- Edit demo variants and the shipping threshold in `app.js`. Prices are stored in USD cents.
-- To change the contact address, update `data-email` on `#contact-form` and the direct email link in `index.html`. The form opens the visitor’s email app and also offers a copyable draft.
+The commerce lab runs locally in the visitor’s browser. Without a configured Formspree endpoint, the contact form prepares a draft that the visitor can send from their email app.

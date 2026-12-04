@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://abdulmanan38.github.io/sitemap.xml
