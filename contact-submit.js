@@ -22,16 +22,23 @@ export async function sendPortfolioInquiry(formData, fetchImpl = fetch) {
     _template: "table",
     _url: "https://abdulmanan38.github.io/#contact"
   });
+  // Use a simple URL-encoded POST, as in FormSubmit’s documented jQuery example.
+  // Unlike JSON, this does not require an extra cross-origin OPTIONS request.
+  const body = new URLSearchParams(payload);
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 20000);
+  const timer = setTimeout(() => controller.abort(), 60000);
   try {
     const response = await fetchImpl(contactEndpoint, {
       method: "POST",
-      headers: { "Accept": "application/json", "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
+      headers: { "Accept": "application/json" },
+      credentials: "omit",
+      body,
       signal: controller.signal
     });
-    const result = await response.json().catch(() => null);
+    const result = await response.json().catch(error => {
+      if (error?.name === "AbortError") throw error;
+      return null;
+    });
     // FormSubmit can return a 200 status even when its JSON reports an error.
     const message = typeof result?.message === "string" ? result.message : "";
     if (/activat|actived|confirm your (form|email)/i.test(message)) {
@@ -43,7 +50,7 @@ export async function sendPortfolioInquiry(formData, fetchImpl = fetch) {
     return true;
   } catch (error) {
     if (error?.name === "AbortError") {
-      throw new Error("The request timed out. Your message may have been received; please email me directly if needed.");
+      throw new Error("The contact service is taking too long to respond. Your message may have been received. Please email me directly before retrying.");
     }
     if (error instanceof TypeError) {
       throw new Error("Unable to connect to the contact service. Please check your connection or email me directly.");
